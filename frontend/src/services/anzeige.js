@@ -17,13 +17,13 @@
 //    Bild / GIF    gehen als Originaldatei ans Backend, dazu Position, Zoom, Spiegeln.
 // ============================================================================
 
-import { zustand, vorschauTabelle, STANDARD } from './zustand.js'
-import { postForm, postJson, getJson } from '../api.js'
-import { verkleinern, tabelleBerechnen, ausBase64 } from './povMathe.js'
-import { quadratischAusschneiden, platzieren } from './platzierung.js'
-import { textZeichnen } from './text.js'
-import { emojiZeichnen } from './emoji.js'
-import { abspielen, fpsAusMs } from './gif.js'
+import { zustand, vorschauTabelle, STANDARD } from '../stores/zustand.js'
+import { postForm, postJson, getJson } from './api.js'
+import { verkleinern, tabelleBerechnen, ausBase64 } from '../lib/povMathe.js'
+import { quadratischAusschneiden, platzieren } from '../lib/platzierung.js'
+import { textZeichnen } from '../lib/text.js'
+import { emojiZeichnen } from '../lib/emoji.js'
+import { abspielen, fpsAusMs } from '../lib/gif.js'
 
 const WARTEN_MS = 300           // so lange nach der letzten Änderung warten, dann senden
 let sendeTimer = null

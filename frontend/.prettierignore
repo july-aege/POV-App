@@ -1,0 +1,10 @@
+# Logik: wird von Prettier NICHT umformatiert (Inhalt soll gleich bleiben)
+src/lib/
+src/services/
+src/stores/
+src/data/
+
+# Erzeugte Dateien
+dist/
+node_modules/
+package-lock.json

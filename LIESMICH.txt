@@ -38,7 +38,7 @@ Bedienung (alles wird sofort angezeigt, ohne eigenen Senden-Knopf)
 
 Wie ein Inhalt aufs Display kommt
   1. Sofort im Browser: Inhalt zeichnen (Text/Emoji) bzw. Bild zuschneiden, platzieren, Tabelle rechnen
-     (frontend/src/logik/povMathe.js = dieselben Formeln wie das Paket mathe im Backend, geprüft: gleiche Bytes) -> Vorschau
+     (frontend/src/lib/povMathe.js = dieselben Formeln wie das Paket mathe im Backend, geprüft: gleiche Bytes) -> Vorschau
   2. Nach 0,3 s Ruhe: POST /api/anzeigen -> Backend rechnet mit dem Paket mathe -> ESP32 (/tabelle oder /animation)
   3. Vorschau zeigt danach die Tabelle des Backends (bei GIFs alle Bilder nacheinander)
 
@@ -54,9 +54,17 @@ Aufbau im Detail
     controller/ApiController.java   Adressen /api/… (POST /api/anzeigen, /status, /einstellungen mit licht, bildms …)
     client/Esp32Client.java         Verbindung zum ESP32 (/tabelle, /animation, /set, /status)
     application.properties          (in src/main/resources) pov.esp-url, pov.max-bilder=10
-  Frontend (Komponenten in src/components, Logik getrennt in src/logik):
-         text.js (Text), gif.js (GIF-Vorschau), emoji.js, platzierung.js, povMathe.js, ledVorschau.js,
-         anzeige.js (Ablauf), zustand.js (alle Werte); daten/emojis.js (alle Emojis)
+  Frontend (Ordner frontend/src/)
+    components/                     Oberfläche (Vue-Komponenten, z. B. KopfZeile, VorschauKarte, EinstellungenPanel)
+    lib/                            Rechnen und Zeichnen: text.js (Text), gif.js (GIF-Vorschau), emoji.js,
+                                    platzierung.js, povMathe.js, ledVorschau.js
+    services/                       anzeige.js (Ablauf Inhalt -> Vorschau -> Backend), api.js (Anfragen ans Backend)
+    stores/                         zustand.js (alle Werte der Seite)
+    data/                           emojis.js (alle Emojis)
+    App.vue, style.css              Aufbau der Startseite, Aussehen
+  Frontend-Werkzeuge (im Ordner frontend)
+    npm run lint                    Code prüfen (ESLint), meldet wahrscheinliche Fehler, ändert nichts
+    npm run format                  Aussehen vereinheitlichen (Prettier), nur components/, App.vue, style.css
   Firmware v3:
          Versatz-Start 270°, POST /animation (bis 10 Bilder), /set?licht=0|1, /set?bildms=…,
          Tabellenspeicher 90 KB aus dem Heap, /status mit version, licht, bilder, bild_aktuell, bilder_max, bildms
@@ -65,7 +73,7 @@ Hinweise
   - Ohne Hall-Impuls (Stillstand) rechnet der ESP32 mit 900 U/min, das Bild läuft dann «virtuell».
   - Mit Firmware v2 setzt die App beim Start den Hall-Versatz auf 270° (v2 startet mit 90°).
   - Die Vorschau zeigt die Helligkeit so, wie die LEDs sie bekommen (Farbe · Helligkeit / 100).
-  - r0 ist noch ein Platzhalter: nach dem Messen in Grundwerte.java UND frontend/src/logik/povMathe.js ändern.
+  - r0 ist noch ein Platzhalter: nach dem Messen in Grundwerte.java UND frontend/src/lib/povMathe.js ändern.
   - BILDER_MAX (Firmware) und pov.max-bilder (Backend) müssen gleich sein.
 
 Konverter allein (ohne App): src/test/java/ch/idpa/povdisplay/mathe/KonverterTest.java (Bilder aus backend/testbilder,

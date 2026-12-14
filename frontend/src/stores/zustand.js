@@ -36,8 +36,8 @@ export const zustand = reactive({
   inhalt: { art: 'text', text: 'HALLO IDPA', emoji: '', datei: null, name: 'Text' },
   textFarbe: '#ffe66b',
   lage: { posX: 0, posY: 0, zoom: 100 },   // Position und Zoom (gilt für den aktuellen Inhalt)
-  textZeilen: [],
-  fpsAusGif: 0,              // Bilder pro Sekunde laut GIF (Hinweis im Einstellungsfeld)            // gewählter Umbruch (für die Anzeige «Grösse»)
+  textZeilen: [],            // gewählter Umbruch (für die Anzeige «Grösse»)
+  fpsAusGif: 0,              // Bilder pro Sekunde laut GIF (Hinweis im Einstellungsfeld)
   laeuft: false,             // Backend rechnet gerade
 
   // ---- zuletzt hochgeladene Dateien (für die Kreise unter dem Upload-Feld) ----
