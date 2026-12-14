@@ -1,0 +1,243 @@
+/* ============================================================================
+   style.css  –  Aussehen der ganzen Seite (übernommen aus dem Mockup Mockup_Startseite.html)
+   Farben stehen als Variablen oben (Dark Mode) und unter [data-theme=light] (Light Mode).
+   ============================================================================ */
+:root{
+  --bg:#0b0e14; --bg2:#1b2340; --panel:#131824; --panel2:#1a2030; --line:#262e42; --line2:#34405c;
+  --text:#e8ecf4; --muted:#8a94a8; --accent:#3ee0c5; --accent2:#7b8cff; --onaccent:#06221d;
+  --warn:#ffb547; --ok:#3ee08a; --head:rgba(11,14,20,.8); --r:16px; --shadow:0 20px 60px rgba(0,0,0,.6);
+}
+[data-theme=light]{
+  --bg:#f3f5fa; --bg2:#dfe6ff; --panel:#ffffff; --panel2:#f0f3f9; --line:#dde3ee; --line2:#c3cbdb;
+  --text:#151a26; --muted:#5f6a80; --accent:#0fb89c; --accent2:#5566ee; --onaccent:#ffffff;
+  --warn:#d9822b; --ok:#17a35a; --head:rgba(243,245,250,.85); --shadow:0 16px 40px rgba(20,30,60,.18);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(1200px 600px at 80% -10%,var(--bg2) 0%,transparent 60%),var(--bg);
+  color:var(--text);min-height:100vh;transition:background-color .3s,color .3s}
+button,input,select{font:inherit;color:inherit}
+.muted{color:var(--muted)} .small{font-size:13px}
+
+/* ---------- Kopfzeile ---------- */
+header{display:flex;align-items:center;gap:12px;padding:14px 28px;border-bottom:1px solid var(--line);
+  position:sticky;top:0;background:var(--head);backdrop-filter:blur(10px);z-index:5}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
+.logo i{width:26px;height:26px;border-radius:50%;background:conic-gradient(#3ee0c5,#7b8cff,#ff6fb5,#3ee0c5);
+  box-shadow:0 0 18px rgba(62,224,197,.45)}
+.pill{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--panel);
+  border:1px solid var(--line);font-size:13px;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.spacer{flex:1}
+.power{display:flex;align-items:center;gap:10px;padding:6px 8px 6px 14px;border-radius:999px;background:var(--panel);
+  border:1px solid var(--line);cursor:pointer;font-weight:600;font-size:14px;user-select:none}
+.power input{display:none}
+.power .sw{width:46px;height:26px;border-radius:999px;background:#8a94a8;position:relative;transition:.2s}
+.power .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.power input:checked + .sw{background:var(--accent);box-shadow:0 0 14px rgba(62,224,197,.5)}
+.power input:checked + .sw::after{left:23px}
+.iconbtn{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:var(--panel);
+  border:1px solid var(--line);cursor:pointer;font-size:19px;transition:.2s;padding:0}
+.iconbtn:hover{border-color:var(--accent)}
+.gear:hover{transform:rotate(30deg)}
+
+/* ---------- Layout ---------- */
+main{display:grid;grid-template-columns:minmax(320px,420px) 1fr;gap:24px;padding:28px;max-width:1280px;margin:0 auto}
+@media (max-width:900px){main{grid-template-columns:1fr;padding:16px} header{padding:12px 16px;flex-wrap:wrap}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;transition:background .3s}
+.card h2{margin:0 0 4px;font-size:16px}
+.card .sub{margin:0 0 16px;font-size:13px;color:var(--muted)}
+.col{display:flex;flex-direction:column;gap:24px}
+.sticky{position:sticky;top:90px}
+@media (max-width:900px){.sticky{position:static}}
+
+/* ---------- Vorschau (rundes Display, bleibt auch im Light Mode schwarz) ----------
+   Die LEDs zeichnet ledVorschau.js auf die Leinwand (1:1 aus der Tabelle). */
+.preview-wrap{display:grid;place-items:center;padding:10px 0 4px}
+.disc{width:min(320px,80vw);aspect-ratio:1;border-radius:50%;position:relative;overflow:hidden;background:#000;
+  box-shadow:0 0 0 10px #161c2a,0 0 0 11px var(--line),var(--shadow),0 0 80px rgba(62,224,197,.12)}
+.disc canvas{width:100%;height:100%;display:block}
+.disc .rechnet{position:absolute;right:10px;top:10px;width:10px;height:10px;border-radius:50%;
+  background:var(--accent);opacity:0;transition:opacity .2s}
+.disc .rechnet.an{opacity:.9;animation:blink .8s infinite}
+.disc .offmsg{position:absolute;inset:0;z-index:5;display:none;place-items:center;text-align:center;
+  color:#8a94a8;font-weight:700;font-size:15px;letter-spacing:.5px;background:rgba(0,0,0,.92)}
+.disc .offmsg span{display:block;font-size:34px;margin-bottom:6px}
+.disc.off .offmsg{display:grid}
+.disc.off{box-shadow:0 0 0 10px #161c2a,0 0 0 11px var(--line),var(--shadow)}
+/* Helligkeit direkt unter dem Display */
+.hell{display:flex;align-items:center;gap:12px;margin:18px 4px 0}
+.hell .ico{font-size:18px;width:22px;text-align:center}
+.hell input{flex:1}
+.hell b{min-width:48px;text-align:right;font-variant-numeric:tabular-nums}
+.preview-meta{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+/* Position anpassen: Knopf unter der Vorschau, Feld öffnet bei Hover oder Klick */
+.posbox{position:relative}
+.posbtn{font-size:12px;padding:4px 12px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);
+  color:var(--text);cursor:pointer;font-weight:600;display:flex;align-items:center;gap:6px}
+.posbtn:hover,.posbox.offen .posbtn{border-color:var(--accent);color:var(--accent)}
+.posbtn .pdot{width:7px;height:7px;border-radius:50%;background:var(--warn);display:none}
+.posbox.verschoben .posbtn .pdot{display:block}
+.pospanel{position:absolute;top:calc(100% + 8px);right:-8px;width:340px;max-width:calc(100vw - 32px);z-index:8;
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .15s}
+.pospanel::before{content:"";position:absolute;top:-10px;left:0;right:0;height:10px}   /* Brücke für Hover */
+.posbox:hover .pospanel,.posbox.offen .pospanel{opacity:1;pointer-events:auto}
+.pospanel h4{margin:0 0 2px;font-size:14px}
+.pospanel .hinweis{font-size:11px;color:var(--muted);margin:0 0 10px}
+.prow{display:grid;grid-template-columns:22px 1fr 132px;align-items:center;gap:8px;margin:8px 0}
+.prow span{font-size:15px;text-align:center}
+.prow b{font-size:12px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pospanel .pfoot{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.pospanel .btn{padding:6px 10px;font-size:12px}
+.tag{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+.tag b{color:var(--text);font-weight:600}
+
+/* ---------- U/min mit Dropdown (M2-Messwerte) ---------- */
+details.rpm{background:linear-gradient(135deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+details.rpm summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;align-items:center;gap:16px}
+details.rpm summary::-webkit-details-marker{display:none}
+.rpm .big{font-size:44px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-1px;line-height:1}
+.rpm .unit{font-size:15px;color:var(--muted);font-weight:600;margin-left:6px}
+.rpm .live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ok);margin-bottom:6px}
+.rpm .live .dot{width:7px;height:7px;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.rpm .chev{margin-left:auto;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:var(--panel2);border:1px solid var(--line);transition:.2s}
+details.rpm[open] .chev{transform:rotate(180deg)}
+.spark{height:34px;flex:1;max-width:120px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 34'><polyline fill='none' stroke='%233ee0c5' stroke-width='2' points='0,22 12,20 24,21 36,16 48,18 60,12 72,14 84,11 96,13 108,10 120,12'/></svg>") no-repeat center/contain}
+.m2{padding:0 20px 18px}
+.m2 table{width:100%;border-collapse:collapse;font-size:14px}
+.m2 td{padding:8px 0;border-top:1px solid var(--line)}
+.m2 td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.m2 tr.warn td{color:var(--warn)}
+.m2 .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+
+/* ---------- Buttons ---------- */
+.btn{padding:9px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);cursor:pointer;font-size:14px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--onaccent);border-color:transparent;font-weight:700}
+
+/* ---------- Emojis ---------- */
+.emoji-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px}
+.emoji{aspect-ratio:1;border-radius:14px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;
+  font-size:32px;cursor:pointer;transition:.15s;padding:0}
+.emoji:hover{transform:translateY(-2px);border-color:var(--accent2)}
+.emoji.sel{border-color:var(--accent);box-shadow:0 0 0 3px rgba(62,224,197,.25)}
+.emoji.more{font-size:13px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;gap:2px;
+  border-style:dashed;border-color:var(--line2)}
+.emoji.more b{font-size:24px;color:var(--accent)}
+
+/* ---------- Upload ---------- */
+.drop{border:2px dashed var(--line2);border-radius:14px;padding:26px;display:flex;align-items:center;gap:18px;
+  background:repeating-linear-gradient(-45deg,transparent 0 12px,rgba(123,140,255,.04) 12px 24px);cursor:pointer;transition:.2s}
+.drop:hover,.drop.over{border-color:var(--accent);background-color:rgba(62,224,197,.07)}
+.drop .ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:var(--panel2);flex:none}
+.drop b{display:block;margin-bottom:3px}
+.drop input{display:none}
+.recent{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.thumb{width:64px;height:64px;border-radius:50%;position:relative;border:2px solid var(--line);cursor:pointer;
+  background-size:cover;background-position:center;padding:0}
+.thumb.sel{border-color:var(--accent);box-shadow:0 0 0 3px rgba(62,224,197,.25)}
+.thumb .badge{position:absolute;bottom:-4px;right:-4px;font-size:10px;font-weight:800;padding:2px 5px;border-radius:6px;
+  background:var(--accent2);color:#fff}
+
+/* ---------- Text ---------- */
+.textrow{display:flex;gap:10px;align-items:center}
+.textin{flex:1;position:relative}
+.textin input{width:100%;padding:12px 70px 12px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);
+  font-size:16px;outline:none}
+.textin input:focus{border-color:var(--accent)}
+.count{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.count.voll{color:var(--warn);font-weight:700}
+.meter{height:4px;border-radius:4px;background:var(--panel2);margin-top:10px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--warn));transition:width .2s}
+.hint{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:12px;color:var(--muted)}
+.hint b{color:var(--text)}
+.swatches{display:flex;gap:8px;align-items:center}
+.sw-c{width:24px;height:24px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);cursor:pointer;padding:0}
+.sw-c.sel{border-color:var(--text)}
+/* Regenbogen-Kreis: öffnet den Farbwähler (Farbfeld + Pipette) */
+.rainbow{width:30px;height:30px;border-radius:50%;position:relative;cursor:pointer;flex:none;
+  background:conic-gradient(red,#ff0,lime,cyan,blue,#f0f,red);box-shadow:0 0 0 2px var(--panel),0 0 0 3px var(--line2)}
+.rainbow i{position:absolute;inset:7px;border-radius:50%;background:var(--pick,#ffe66b);border:2px solid #fff}
+.rainbow.sel{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--text)}
+
+/* Farbwähler-Popup */
+.picker{position:absolute;z-index:20;width:260px;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:14px;box-shadow:var(--shadow);display:none}
+.picker.open{display:block}
+.sv{position:relative;height:150px;border-radius:10px;cursor:crosshair;
+  background:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,transparent),var(--hue,red)}
+.hue{height:14px;border-radius:7px;margin:12px 0;position:relative;cursor:pointer;
+  background:linear-gradient(to right,red,#ff0,lime,cyan,blue,#f0f,red)}
+.knob{position:absolute;width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.5);
+  transform:translate(-50%,-50%);pointer-events:none}
+.hue .knob{top:50%}
+.pick-row{display:flex;gap:8px;align-items:center}
+.pick-row .prev{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);flex:none}
+.pick-row input{width:100%;padding:7px 9px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);
+  font-family:Consolas,monospace;text-transform:uppercase}
+.pipette{width:34px;height:34px;flex:none;border-radius:8px;background:var(--panel2);border:1px solid var(--line);cursor:pointer;
+  display:grid;place-items:center;padding:0}
+.pipette:hover{border-color:var(--accent)}
+.pipette svg{width:18px;height:18px;stroke:var(--text)}
+.pick-note{font-size:11px;color:var(--muted);margin-top:8px}
+
+/* ---------- Modal: alle Emojis ---------- */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:30;display:none;place-items:center;padding:20px}
+.modal-bg.open{display:grid}
+.modal{width:min(720px,100%);height:min(620px,90vh);background:var(--panel);border:1px solid var(--line);border-radius:18px;
+  display:flex;flex-direction:column;box-shadow:var(--shadow);overflow:hidden}
+.modal-head{display:flex;gap:10px;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.modal-head h2{margin:0;font-size:17px;white-space:nowrap}
+.modal-head input{flex:1;padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);outline:none}
+.modal-head input:focus{border-color:var(--accent)}
+.tabs{display:flex;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{border:0;background:none;font-size:22px;padding:6px 9px;border-radius:10px;cursor:pointer;opacity:.6}
+.tabs button:hover{background:var(--panel2);opacity:1}
+.tabs button.on{background:var(--panel2);opacity:1;box-shadow:inset 0 -3px 0 var(--accent)}
+.egrid{flex:1;overflow:auto;padding:6px 14px 14px}
+.egrid h4{margin:14px 4px 8px;font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted)}
+.egrid .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px}
+.egrid button{font-size:28px;aspect-ratio:1;border:0;border-radius:10px;background:none;cursor:pointer;padding:0}
+.egrid button:hover{background:var(--panel2);transform:scale(1.12)}
+.modal-foot{padding:10px 18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+kbd{background:var(--panel2);border:1px solid var(--line2);border-radius:5px;padding:1px 6px;font-family:inherit}
+
+/* ---------- Einstellungen (Seitenfenster) ---------- */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.25s;z-index:10}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:var(--panel);border-left:1px solid var(--line);
+  transform:translateX(100%);transition:.3s;z-index:11;display:flex;flex-direction:column}
+body.einst .overlay{opacity:1;pointer-events:auto}
+body.einst .drawer{transform:none}
+.drawer-head{display:flex;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+.drawer-head h2{margin:0;font-size:18px}
+.drawer-head button{margin-left:auto;cursor:pointer;font-size:20px;color:var(--muted);background:none;border:0}
+.drawer-body{padding:8px 22px 22px;overflow:auto;flex:1}
+.grp{padding:16px 0;border-bottom:1px solid var(--line)}
+.grp h3{margin:0 0 12px;font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--accent)}
+.set{display:flex;align-items:center;gap:12px;margin:12px 0}
+.set .lbl{flex:1}
+.set .lbl small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.num{width:92px;padding:8px 10px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);text-align:right}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.seg{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{padding:6px 12px;border-radius:8px;font-size:13px;cursor:pointer;color:var(--muted);border:0;background:none}
+.seg button.on{background:var(--accent);color:var(--onaccent);font-weight:700}
+.tgl{width:42px;height:24px;border-radius:999px;background:#8a94a8;position:relative;flex:none;border:0;cursor:pointer;padding:0}
+.tgl::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.tgl.on{background:var(--accent)} .tgl.on::after{left:21px}
+.quick{display:flex;gap:6px;margin-top:8px}
+.quick button{font-size:12px;padding:4px 9px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);cursor:pointer}
+.quick button.on{border-color:var(--accent);color:var(--accent)}
+.drawer-foot{padding:16px 22px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:space-between}
+
+/* ---------- NEU gegenüber dem Mockup: Meldungen und Hinweise ---------- */
+.meldung{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:40;max-width:min(640px,92vw);
+  background:var(--panel);border:1px solid var(--warn);color:var(--text);padding:10px 16px;border-radius:12px;
+  box-shadow:var(--shadow);font-size:14px;display:flex;gap:12px;align-items:center}
+.meldung button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:16px}
+.pill.getrennt .dot{background:var(--warn);box-shadow:0 0 8px var(--warn)}
+svg.spark{background:none}
+a.btn{text-decoration:none;color:var(--text);display:inline-block}

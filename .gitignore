@@ -1,0 +1,15 @@
+# Abhängigkeiten und Build-Ergebnisse (werden neu erzeugt)
+node_modules/
+dist/
+target/
+
+# Einstellungen der Entwicklungsumgebung (IntelliJ)
+.idea/
+*.iml
+
+# Ergebnis des KonverterTest (wird bei «mvn test» neu erzeugt)
+backend/ausgabe/
+
+# Systemdateien (macOS, Windows)
+.DS_Store
+desktop.ini
