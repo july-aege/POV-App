@@ -15,6 +15,8 @@ package ch.idpa.povdisplay.mathe;
  *        ausgabe/<name>_vergleich.png      Original | verkleinert | Simulation
  *        ausgabe/<name>_tabelle.bin        Tabelle für den ESP32, mit Helligkeitskorrektur (Ziel M3)
  *        ausgabe/<name>_tabelle_ohne.bin   dieselbe Tabelle ohne Korrektur (Vergleich)
+ *        ausgabe/<name>_klein.png          das verkleinerte Bild (W × W), aus dem die Tabelle gerechnet
+ *                                          wird; braucht der Frontend-Test (npm test) für povMathe.js
  *    - Einige Kontrollen (assert): Bedingungen, die immer gelten müssen, auch nach dem Messen von r0.
  */
 
@@ -91,6 +93,7 @@ class KonverterTest {
             int[][][] T = Tabelle.berechnen(klein);
             Tabelle.speichern(Helligkeit.korrigieren(T), new File(AUSGABE, name + "_tabelle.bin"));
             Tabelle.speichern(T, new File(AUSGABE, name + "_tabelle_ohne.bin"));
+            ImageIO.write(klein, "png", new File(AUSGABE, name + "_klein.png"));   // für den Frontend-Test
             assertEquals(Grundwerte.N * Grundwerte.n * 3, Tabelle.bytes(T).length);
 
             // Simulation und Vergleich

@@ -38,7 +38,7 @@ export default [
     languageOptions: { ecmaVersion: 'latest', sourceType: 'module', globals: { ...globals.browser } }
   },
   {
-    files: ['*.config.js'],
+    files: ['*.config.js', 'tests/**/*.js'],
     languageOptions: { ecmaVersion: 'latest', sourceType: 'module', globals: { ...globals.node } }
   },
 

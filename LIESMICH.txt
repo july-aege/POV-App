@@ -38,7 +38,7 @@ Bedienung (alles wird sofort angezeigt, ohne eigenen Senden-Knopf)
 
 Wie ein Inhalt aufs Display kommt
   1. Sofort im Browser: Inhalt zeichnen (Text/Emoji) bzw. Bild zuschneiden, platzieren, Tabelle rechnen
-     (frontend/src/lib/povMathe.js = dieselben Formeln wie das Paket mathe im Backend, geprüft: gleiche Bytes) -> Vorschau
+     (frontend/src/lib/povMathe.js = dieselben Formeln wie das Paket mathe im Backend, geprüft mit npm test: gleiche Bytes) -> Vorschau
   2. Nach 0,3 s Ruhe: POST /api/anzeigen -> Backend rechnet mit dem Paket mathe -> ESP32 (/tabelle oder /animation)
   3. Vorschau zeigt danach die Tabelle des Backends (bei GIFs alle Bilder nacheinander)
 
@@ -65,6 +65,8 @@ Aufbau im Detail
   Frontend-Werkzeuge (im Ordner frontend)
     npm run lint                    Code prüfen (ESLint), meldet wahrscheinliche Fehler, ändert nichts
     npm run format                  Aussehen vereinheitlichen (Prettier), nur components/, App.vue, style.css
+    npm test                        povMathe.js gegen die .bin-Dateien von Java prüfen (Vitest, tests/povMathe.test.js);
+                                    vorher einmal im Ordner backend: mvn test
   Firmware v3:
          Versatz-Start 270°, POST /animation (bis 10 Bilder), /set?licht=0|1, /set?bildms=…,
          Tabellenspeicher 90 KB aus dem Heap, /status mit version, licht, bilder, bild_aktuell, bilder_max, bildms
@@ -77,4 +79,4 @@ Hinweise
   - BILDER_MAX (Firmware) und pov.max-bilder (Backend) müssen gleich sein.
 
 Konverter allein (ohne App): src/test/java/ch/idpa/povdisplay/mathe/KonverterTest.java (Bilder aus backend/testbilder,
-Ergebnis in backend/ausgabe).
+Ergebnis in backend/ausgabe: Tabellen .bin, Vergleichsbilder und das verkleinerte Bild _klein.png für npm test).
