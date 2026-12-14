@@ -101,6 +101,13 @@ public class Esp32Client {
         try {
             HttpResponse<String> a = http.send(r, HttpResponse.BodyHandlers.ofString());
             if (a.statusCode() >= 400) throw new EspFehler("ESP32 meldet: " + a.body());
+            // Das POV-Display antwortet immer mit Status 2xx und JSON ({...}). Alles andere kommt von
+            // einem anderen Gerät mit derselben Adresse (z. B. ein Router, wenn der Laptop im falschen
+            // WLAN ist) und darf nicht als Antwort des ESP32 gelten.
+            if (a.statusCode() < 200 || a.statusCode() >= 300 || !a.body().stripLeading().startsWith("{")) {
+                throw new EspFehler("Unter " + basis + " antwortet nicht das POV-Display. "
+                        + "Ist der Laptop im WLAN «POV-Display»?");
+            }
             return a.body();
         } catch (IOException e) {
             throw new EspFehler("ESP32 nicht erreichbar (" + basis + "). Ist der Laptop im WLAN «POV-Display»?");
