@@ -1161,9 +1161,15 @@ input[type='range'] {
   cursor: pointer;
   font-size: 16px;
 }
+/* Einstellungsfenster offen: Meldung mittig im freien Bereich links vom Fenster, verdeckt das Fenster nicht */
+body.einst .meldung {
+  left: calc((100% - min(440px, 100%)) / 2);
+  max-width: calc(100% - min(440px, 100%) - 32px);
+}
 /* Schmaler Bildschirm (z. B. Handy 390 px): Meldung steht unter der Kopfzeile im Seitenfluss, verdeckt nichts */
 @media (max-width: 600px) {
-  .meldung {
+  .meldung,
+  body.einst .meldung {
     position: static;
     transform: none;
     max-width: none;
