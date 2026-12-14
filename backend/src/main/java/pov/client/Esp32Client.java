@@ -61,7 +61,7 @@ public class Esp32Client {
         return senden(r);
     }
 
-    // ---- NEU in v2 (braucht Firmware v3) ---------------------------------------------
+    // ---- Animation (braucht Firmware v3) ---------------------------------------------
 
     /**
      * Schickt mehrere Tabellen (animiertes GIF) als EINE Datei an /animation.
@@ -95,7 +95,7 @@ public class Esp32Client {
         }
     }
 
-    // ---- wie bisher ------------------------------------------------------------------
+    // ---- Hilfsmethoden ---------------------------------------------------------------
 
     private String senden(HttpRequest r) {
         try {

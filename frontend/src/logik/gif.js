@@ -1,5 +1,5 @@
 // ============================================================================
-//  gif.js  –  NEU: Animation (GIF) in der Vorschau abspielen
+//  gif.js  –  Animation (GIF) in der Vorschau abspielen
 // ============================================================================
 //
 //  Zerlegt und umgerechnet wird das GIF im Backend (pov/gif/GifLeser.java und

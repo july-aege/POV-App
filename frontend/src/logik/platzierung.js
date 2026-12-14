@@ -4,7 +4,7 @@
 //
 //  Gleiche Schritte wie im Backend:
 //    BildVorbereitung.quadratZuschneiden  → quadratischAusschneiden()
-//    Platzierung.platzieren (NEU v2)      → platzieren()
+//    Platzierung.platzieren               → platzieren()
 //  Alles wird auf einer Zeichenfläche C × C gemacht (C = 4 · W, siehe povMathe.js).
 //  Diese Fläche deckt den ganzen Bildkreis ab: C Pixel = 2R mm.
 // ============================================================================

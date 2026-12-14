@@ -1,5 +1,5 @@
 // ============================================================================
-//  text.js  –  NEU: Text für das Display zeichnen (eigene Logik, getrennt vom Rest)
+//  text.js  –  Text für das Display zeichnen (eigene Logik, getrennt vom Rest)
 // ============================================================================
 //
 //  Ablauf:

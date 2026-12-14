@@ -1,6 +1,6 @@
 // POV_Firmware_v3 – zeigt ein Bild ODER eine Animation (GIF) aus der Tabelle des Konverters und dient als Messwerkzeug für Ziel M2
-// v3 (13.12.2026, für POV-App-v2): gleich wie v2, dazu NEU:
-//   - Hall-Versatz ab Start 270 Grad (Standard der neuen App)
+// v3 (13.12.2026, für die POV-App): gleich wie v2, dazu NEU:
+//   - Hall-Versatz ab Start 270 Grad (Standard der App)
 //   - Animation: bis BILDER_MAX Tabellen hintereinander (POST /animation?ms=100,80,...), jede mit eigener Anzeigedauer
 //   - Lichter an/aus ohne die Tabelle zu verlieren:  /set?licht=0  bzw.  /set?licht=1
 //   - GIF-Tempo für alle Bilder gleich setzen:       /set?bildms=100   (0 = Zeiten aus dem GIF)
@@ -84,7 +84,7 @@ volatile int tabelleN = 0;
 volatile int streifenN = 144;
 volatile int taktKHz = 4000;
 volatile bool taktNeu = true;
-volatile float versatzGrad = 270;        // Hall-Versatz in Grad (v3: 270 = Standard der neuen App; v2: 90)
+volatile float versatzGrad = 270;        // Hall-Versatz in Grad (v3: 270 = Standard der App; v2: 90)
 volatile bool rueckwaerts = false;      // Drehrichtung umkehren (Zeilen rückwärts)
 volatile int hell = 50;                 // Prozent, nur Modus "bild"
 volatile bool anhalten = false, angehalten = false;

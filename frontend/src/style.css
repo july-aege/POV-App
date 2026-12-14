@@ -233,7 +233,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .quick button.on{border-color:var(--accent);color:var(--accent)}
 .drawer-foot{padding:16px 22px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:space-between}
 
-/* ---------- NEU gegenüber dem Mockup: Meldungen und Hinweise ---------- */
+/* ---------- Meldungen und Hinweise (nicht im Mockup) ---------- */
 .meldung{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:40;max-width:min(640px,92vw);
   background:var(--panel);border:1px solid var(--warn);color:var(--text);padding:10px 16px;border-radius:12px;
   box-shadow:var(--shadow);font-size:14px;display:flex;gap:12px;align-items:center}

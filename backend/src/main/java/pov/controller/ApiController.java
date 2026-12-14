@@ -24,19 +24,16 @@ import java.util.StringJoiner;
 /**
  * Schnittstelle für das Vue-Frontend (alle Adressen beginnen mit /api).
  *
+ *   POST /api/anzeigen        Bild, GIF, Text oder Emoji (als PNG) hochladen, mit Position/Zoom/Spiegeln
+ *                             umrechnen und gleich an den ESP32 schicken. Antwort: Tabelle(n) für die
+ *                             1:1-Vorschau und der Status des ESP32 (oder "fehler_esp").
  *   POST /api/bild            Bild hochladen (Feld "datei", "korrektur" = true/false) -> Vorschau
  *   POST /api/senden          zuletzt berechnete Tabelle an den ESP32 schicken
  *   GET  /api/tabelle         zuletzt berechnete Tabelle als .bin herunterladen (Notzugang)
  *   GET  /api/status          Messwerte und Einstellungen des ESP32
- *   POST /api/einstellungen   z. B. {"modus":"streifen","n":576,"takt":8000}
+ *   POST /api/einstellungen   z. B. {"modus":"streifen","n":576,"takt":8000}; "licht" (0/1, Lichter
+ *                             an/aus) und "bildms" (GIF-Tempo) gehen nur mit Firmware v3
  *   POST /api/reset           Messwerte auf dem ESP32 zurücksetzen
- *
- *   NEU in v2 (neue Startseite):
- *   POST /api/anzeigen        Bild, GIF, Text oder Emoji (als PNG) hochladen, mit Position/Zoom/Spiegeln
- *                             umrechnen und gleich an den ESP32 schicken. Antwort: Tabelle(n) für die
- *                             1:1-Vorschau und der Status des ESP32 (oder "fehler_esp").
- *   POST /api/einstellungen   kennt zusätzlich "licht" (0/1, Lichter an/aus) und "bildms" (GIF-Tempo),
- *                             beides nur mit Firmware v3
  */
 @RestController
 @RequestMapping("/api")
@@ -44,12 +41,12 @@ public class ApiController {
 
     /** Diese Einstellungen gibt das Backend an den ESP32 weiter (GET /set?...). */
     static final List<String> ERLAUBT = List.of("modus", "n", "takt", "versatz", "rueckwaerts", "hell",
-            "licht", "bildms");   // NEU in v2: licht, bildms (Firmware v3)
+            "licht", "bildms");   // licht, bildms: nur Firmware v3
 
     private final BildService bilder;
     private final Esp32Client esp;
-    private final GifService gifs;                              // NEU in v2
-    private final ObjectMapper json = new ObjectMapper();        // NEU in v2: Text → JSON-Objekt
+    private final GifService gifs;
+    private final ObjectMapper json = new ObjectMapper();        // Text → JSON-Objekt
 
     public ApiController(BildService bilder, Esp32Client esp, GifService gifs) {
         this.bilder = bilder;
@@ -57,7 +54,7 @@ public class ApiController {
         this.gifs = gifs;
     }
 
-    // ---- NEU in v2: alles in einem Schritt (umrechnen + senden) -------------------------
+    // ---- alles in einem Schritt (umrechnen + senden) -------------------------------------
 
     /**
      * Nimmt den Inhalt der Startseite an und zeigt ihn auf dem Display.
@@ -105,7 +102,7 @@ public class ApiController {
         return antwort;
     }
 
-    // ---- wie bisher ----------------------------------------------------------------------
+    // ---- einzelne Schritte, Status und Einstellungen ------------------------------------
 
     @PostMapping("/bild")
     public BildService.Ergebnis bild(@RequestParam("datei") MultipartFile datei,

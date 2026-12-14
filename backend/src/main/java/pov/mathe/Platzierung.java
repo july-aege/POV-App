@@ -2,7 +2,7 @@ package pov.mathe;
 
 /*
  * ============================================================================
- *  Platzierung.java  –  NEU in v2: Bild spiegeln, zoomen und verschieben
+ *  Platzierung.java  –  Bild spiegeln, zoomen und verschieben
  * ============================================================================
  *
  *  Was macht diese Datei?

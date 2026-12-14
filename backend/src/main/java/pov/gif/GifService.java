@@ -2,7 +2,7 @@ package pov.gif;
 
 /*
  * ============================================================================
- *  GifService.java  –  NEU in v2: animiertes GIF → mehrere Tabellen
+ *  GifService.java  –  animiertes GIF → mehrere Tabellen
  * ============================================================================
  *
  *  Ablauf:

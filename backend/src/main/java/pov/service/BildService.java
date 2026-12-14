@@ -47,10 +47,10 @@ public class BildService {
                 png(skalieren(quadrat, false)), png(skalieren(klein, true)), png(Simulator.zeichnen(T, ANZEIGE)));
     }
 
-    // ---- NEU in v2: für die neue Startseite (Emoji, Text, Bild) ------------------------
+    // ---- Startseite: Emoji, Text, Bild mit Position und Zoom ------------------------
 
     /**
-     * Ergebnis für die neue Startseite. Die Tabelle selbst wird mitgeschickt (Base64),
+     * Ergebnis für die Startseite. Die Tabelle selbst wird mitgeschickt (Base64),
      * damit das Frontend die Vorschau 1:1 aus denselben Bytes zeichnet, die der ESP32 bekommt.
      *   art      "bild" oder "gif"
      *   bilder   Anzahl Bilder (1 bei einem Bild, mehrere bei einem GIF)
@@ -62,7 +62,7 @@ public class BildService {
 
     /**
      * Ein Bild (PNG/JPG, auch Text und Emoji aus dem Frontend) mit Position, Zoom und
-     * Spiegeln in eine Tabelle umrechnen. Die Tabelle wird wie bisher gespeichert.
+     * Spiegeln in eine Tabelle umrechnen. Die Tabelle wird gespeichert (letzteTabelle).
      */
     public synchronized Anzeige anzeigen(String name, byte[] daten, boolean korrektur, Platzierung.Lage lage)
             throws IOException {
@@ -82,7 +82,7 @@ public class BildService {
      */
     public static int[][][] tabelleAusBild(BufferedImage original, boolean korrektur, Platzierung.Lage lage) {
         BufferedImage quadrat = BildVorbereitung.quadratZuschneiden(original);   // Mitte, quadratisch, Transparenz = Schwarz
-        BufferedImage platziert = Platzierung.platzieren(quadrat, lage);       // NEU: Position und Zoom
+        BufferedImage platziert = Platzierung.platzieren(quadrat, lage);       // Position und Zoom
         BufferedImage klein = BildVorbereitung.verkleinern(platziert, Grundwerte.W);
         return Tabelle.berechnen(klein, korrektur);                             // Ziel M1, optional Ziel M3
     }
@@ -93,7 +93,7 @@ public class BildService {
         letzteTabelle = tabelle;
     }
 
-    // ---- wie bisher ------------------------------------------------------------------
+    // ---- zuletzt berechnete Tabelle ---------------------------------------------------
 
     public synchronized byte[] letzteTabelle() {
         if (letzteTabelle == null) throw new IllegalStateException("Zuerst ein Bild hochladen.");

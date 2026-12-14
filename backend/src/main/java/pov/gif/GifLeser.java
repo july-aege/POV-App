@@ -2,7 +2,7 @@ package pov.gif;
 
 /*
  * ============================================================================
- *  GifLeser.java  –  NEU in v2: animiertes GIF in einzelne Bilder zerlegen
+ *  GifLeser.java  –  animiertes GIF in einzelne Bilder zerlegen
  * ============================================================================
  *
  *  Was macht diese Datei?
