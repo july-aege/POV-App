@@ -6,7 +6,7 @@
 //  Byte für Byte gegen die .bin-Dateien von Java:
 //    - Eingabe: das von Java verkleinerte Bild backend/ausgabe/<name>_klein.png (W × W).
 //      So wird genau die Rechnung verglichen, nicht das Verkleinern (Browser und Java
-//      verkleinern verschieden, siehe LIESMICH).
+//      verkleinern verschieden, siehe README.md, Hinweise).
 //    - ohne Korrektur  ==  backend/ausgabe/<name>_tabelle_ohne.bin
 //    - mit Korrektur   ==  backend/ausgabe/<name>_tabelle.bin
 //    - ohne Korrektur  ==  Archiv: 08_Code/Archiv/POV-App/backend/ausgabe/<name>_tabelle.bin
