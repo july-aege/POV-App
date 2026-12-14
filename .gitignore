@@ -13,3 +13,6 @@ backend/ausgabe/
 # Systemdateien (macOS, Windows)
 .DS_Store
 desktop.ini
+
+# Passwörter der Firmware (WLAN, OTA) – nur lokal, Vorlage: firmware/POV_Firmware_v3/wlan_geheim_beispiel.h
+wlan_geheim.h

@@ -49,7 +49,13 @@
 //   GET  /                         Notzugang: einfache Seite mit allen Einstellungen, falls die App nicht läuft
 //
 // OTA: Arduino IDE -> Werkzeuge -> Port -> Netzwerk-Port "pov-display" -> Hochladen.
-//   Jedes neue Programm muss WLAN + OTA wieder enthalten, sonst geht OTA nicht mehr.
+//   Die IDE fragt nach dem OTA-Passwort (steht in wlan_geheim.h). Ohne dieses Passwort kann
+//   niemand eine Firmware hochladen, auch wer im WLAN ist nicht.
+//   Jedes neue Programm muss WLAN + OTA (mit Passwort) wieder enthalten, sonst geht OTA nicht mehr.
+//
+// Passwörter: stehen NICHT in dieser Datei, sondern in wlan_geheim.h im selben Ordner.
+//   wlan_geheim.h kommt nicht auf GitHub (.gitignore). Fehlt sie: wlan_geheim_beispiel.h kopieren,
+//   die Kopie in wlan_geheim.h umbenennen und eigene Passwörter eintragen.
 
 #include <WiFi.h>
 #include <ArduinoOTA.h>
@@ -57,8 +63,13 @@
 #include "driver/spi_master.h"
 #include "esp_heap_caps.h"
 
+#if __has_include("wlan_geheim.h")
+#include "wlan_geheim.h"                // WLAN_PASSWORT, OTA_PASSWORT
+#else
+#error "wlan_geheim.h fehlt: wlan_geheim_beispiel.h kopieren, in wlan_geheim.h umbenennen und Passwoerter eintragen"
+#endif
+
 const char* WLAN_NAME = "POV-Display";
-const char* WLAN_PASSWORT = "povdisplay";
 WebServer web(80);
 
 const int n = 21;                       // LEDs pro Arm
@@ -500,6 +511,7 @@ void setup() {
   Serial.print("WLAN POV-Display, Adresse: ");
   Serial.println(WiFi.softAPIP());
   ArduinoOTA.setHostname("pov-display");
+  ArduinoOTA.setPassword(OTA_PASSWORT);         // Firmware-Update nur mit Passwort (nicht jeder im WLAN)
   ArduinoOTA.onStart([]() { modus = AUS; });   // LEDs aus während dem Hochladen
   ArduinoOTA.begin();
 

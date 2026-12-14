@@ -10,7 +10,7 @@ Stand 14.12.2026, erstellt mit Claude (KI), Auftrag Matteo.
 |---|---|
 | `frontend/` | Vue 3 (Vite): eine Startseite wie das Mockup |
 | `backend/` | Spring Boot (Java 21+) |
-| `firmware/` | `POV_Firmware_v3/POV_Firmware_v3.ino` (für GIFs nötig). Das ist der einzige Ort der Firmware v3: Änderungen nur hier machen. |
+| `firmware/` | `POV_Firmware_v3/POV_Firmware_v3.ino` (für GIFs nötig). Das ist der einzige Ort der Firmware v3: Änderungen nur hier machen. Passwörter in `wlan_geheim.h` (nur lokal, Vorlage `wlan_geheim_beispiel.h`). |
 
 ```
 Browser (localhost:5173) -> Vue -> /api -> Spring Boot (localhost:8080) -> ESP32 (192.168.4.1)
@@ -19,12 +19,14 @@ Browser (localhost:5173) -> Vue -> /api -> Spring Boot (localhost:8080) -> ESP32
 ## Einmal vorher (mit Internet!)
 
 1. **Firmware v3 hochladen:** `firmware/POV_Firmware_v3/POV_Firmware_v3.ino` in der Arduino IDE öffnen, über USB oder OTA (Port «pov-display») hochladen. Ohne v3 geht alles ausser GIFs, «Lichter aus» behält dann die Tabelle nicht und das GIF-Tempo fehlt.
+   - **Passwörter:** WLAN- und OTA-Passwort stehen in `firmware/POV_Firmware_v3/wlan_geheim.h`. Diese Datei ist absichtlich nicht auf GitHub. Fehlt sie: `wlan_geheim_beispiel.h` kopieren, in `wlan_geheim.h` umbenennen und eigene Passwörter eintragen (WLAN mindestens 8 Zeichen, OTA ein anderes Passwort).
+   - **OTA mit Passwort:** Firmware-Updates über WLAN gehen nur mit dem OTA-Passwort (die Arduino IDE fragt danach). Wer nur im WLAN ist, kann keine eigene Firmware hochladen.
 2. **Backend:** Ordner `backend` in IntelliJ öffnen (pom.xml wird erkannt), Maven lädt Spring Boot.
 3. **Frontend:** im Ordner `frontend` im Terminal: `npm install`
 
 ## Starten
 
-Laptop im WLAN «POV-Display», Passwort `povdisplay`.
+Laptop im WLAN «POV-Display» (Passwort: `WLAN_PASSWORT` in `firmware/POV_Firmware_v3/wlan_geheim.h`).
 
 1. **Backend:** in IntelliJ `PovApplication.java` starten (oder im Ordner `backend`: `mvn spring-boot:run`)
 2. **Frontend:** im Ordner `frontend`: `npm run dev`
@@ -103,6 +105,8 @@ Versatz-Start 270°, `POST /animation` (bis 10 Bilder), `/set?licht=0|1`, `/set?
 - Browser und Java verkleinern Bilder verschieden (Zeichenfläche + 4 × 4-Mittel bzw. `SCALE_AREA_AVERAGING`). Bei Fotos und GIFs kann die Sofort-Vorschau darum minimal abweichen; nach 0,3 s zeigt sie die Tabelle des Backends. Die Rechnung selbst ist gleich (`npm test`).
 - `r0` ist noch ein Platzhalter: nach dem Messen in `Grundwerte.java` UND `frontend/src/lib/povMathe.js` ändern.
 - `BILDER_MAX` (Firmware) und `pov.max-bilder` (Backend) müssen gleich sein.
+- Wer im WLAN «POV-Display» ist, kann Inhalte und Einstellungen ändern (App und Notzugang auf 192.168.4.1). Das WLAN-Passwort darum nur dem Team geben. Eine Firmware hochladen geht zusätzlich nur mit dem OTA-Passwort.
+- Das neue WLAN-Passwort gilt erst, wenn die Firmware v3 mit `wlan_geheim.h` hochgeladen ist. Bis dahin gilt das Passwort der alten Firmware.
 
 ## Konverter allein (ohne App)
 
