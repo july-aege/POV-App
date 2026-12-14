@@ -1,4 +1,4 @@
-package pov.mathe;
+package ch.idpa.povdisplay.mathe;
 
 /*
  * ============================================================================
@@ -17,7 +17,7 @@ package pov.mathe;
  *  Annahme: Die Lichtmenge ist proportional zum Farbwert (8 Bit, 0 bis 255).
  */
 
-import static pov.mathe.Grundwerte.*;
+import static ch.idpa.povdisplay.mathe.Grundwerte.*;
 
 public final class Helligkeit {
 

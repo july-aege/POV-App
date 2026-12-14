@@ -1,4 +1,4 @@
-package pov.mathe;
+package ch.idpa.povdisplay.mathe;
 
 /*
  * ============================================================================

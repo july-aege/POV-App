@@ -1,4 +1,4 @@
-package pov.gif;
+package ch.idpa.povdisplay.gif;
 
 /*
  * ============================================================================
@@ -20,10 +20,10 @@ package pov.gif;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import pov.mathe.Grundwerte;
-import pov.mathe.Platzierung;
-import pov.mathe.Tabelle;
-import pov.service.BildService;
+import ch.idpa.povdisplay.mathe.Grundwerte;
+import ch.idpa.povdisplay.mathe.Platzierung;
+import ch.idpa.povdisplay.mathe.Tabelle;
+import ch.idpa.povdisplay.service.BildService;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;

@@ -1,4 +1,4 @@
-package pov.mathe;
+package ch.idpa.povdisplay.mathe;
 
 /*
  * ============================================================================
@@ -36,7 +36,7 @@ import java.awt.RenderingHints;
 import java.awt.geom.AffineTransform;
 import java.awt.image.BufferedImage;
 
-import static pov.mathe.Grundwerte.*;
+import static ch.idpa.povdisplay.mathe.Grundwerte.*;
 
 public final class Platzierung {
 

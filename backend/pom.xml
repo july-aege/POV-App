@@ -11,7 +11,7 @@
         <relativePath/>
     </parent>
 
-    <groupId>pov</groupId>
+    <groupId>ch.idpa</groupId>
     <artifactId>pov-app-backend</artifactId>
     <version>1.0</version>
     <name>POV-App Backend</name>
@@ -39,7 +39,7 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <configuration>
-                    <mainClass>pov.PovApplication</mainClass>
+                    <mainClass>ch.idpa.povdisplay.PovApplication</mainClass>
                 </configuration>
             </plugin>
         </plugins>

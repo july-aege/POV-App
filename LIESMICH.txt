@@ -38,21 +38,22 @@ Bedienung (alles wird sofort angezeigt, ohne eigenen Senden-Knopf)
 
 Wie ein Inhalt aufs Display kommt
   1. Sofort im Browser: Inhalt zeichnen (Text/Emoji) bzw. Bild zuschneiden, platzieren, Tabelle rechnen
-     (frontend/src/logik/povMathe.js = dieselben Formeln wie pov/mathe, geprüft: gleiche Bytes) -> Vorschau
-  2. Nach 0,3 s Ruhe: POST /api/anzeigen -> Backend rechnet mit pov/mathe -> ESP32 (/tabelle oder /animation)
+     (frontend/src/logik/povMathe.js = dieselben Formeln wie das Paket mathe im Backend, geprüft: gleiche Bytes) -> Vorschau
+  2. Nach 0,3 s Ruhe: POST /api/anzeigen -> Backend rechnet mit dem Paket mathe -> ESP32 (/tabelle oder /animation)
   3. Vorschau zeigt danach die Tabelle des Backends (bei GIFs alle Bilder nacheinander)
 
 Aufbau im Detail
-  Backend
-    pov/mathe/  Grundwerte, Umrechnung, Farbe, Tabelle, Helligkeit, Simulator, BildVorbereitung:
-                die Formeln (Ziel M1, M3), Bild -> Tabelle
-    pov/mathe/Platzierung.java          spiegeln, zoomen, verschieben (vor dem Verkleinern)
-    pov/gif/GifLeser.java               GIF in vollständige Einzelbilder zerlegen (mit Anzeigedauer)
-    pov/gif/GifService.java             GIF-Bilder -> Tabellen (höchstens pov.max-bilder = 10)
-    pov/service/BildService.java        Bild -> Tabelle: anzeigen(), tabelleAusBild(), merken(), Record Anzeige
-    pov/controller/ApiController.java   Adressen /api/… (POST /api/anzeigen, /status, /einstellungen mit licht, bildms …)
-    pov/client/Esp32Client.java         Verbindung zum ESP32 (/tabelle, /animation, /set, /status)
-    application.properties              pov.esp-url, pov.max-bilder=10
+  Backend (Java-Paket ch.idpa.povdisplay, Ordner backend/src/main/java/ch/idpa/povdisplay/)
+    PovApplication.java             Startklasse (Spring Boot)
+    mathe/                          Grundwerte, Umrechnung, Farbe, Tabelle, Helligkeit, Simulator, BildVorbereitung:
+                                    die Formeln (Ziel M1, M3), Bild -> Tabelle
+    mathe/Platzierung.java          spiegeln, zoomen, verschieben (vor dem Verkleinern)
+    gif/GifLeser.java               GIF in vollständige Einzelbilder zerlegen (mit Anzeigedauer)
+    gif/GifService.java             GIF-Bilder -> Tabellen (höchstens pov.max-bilder = 10)
+    service/BildService.java        Bild -> Tabelle: anzeigen(), tabelleAusBild(), merken(), Record Anzeige
+    controller/ApiController.java   Adressen /api/… (POST /api/anzeigen, /status, /einstellungen mit licht, bildms …)
+    client/Esp32Client.java         Verbindung zum ESP32 (/tabelle, /animation, /set, /status)
+    application.properties          (in src/main/resources) pov.esp-url, pov.max-bilder=10
   Frontend (Komponenten in src/components, Logik getrennt in src/logik):
          text.js (Text), gif.js (GIF-Vorschau), emoji.js, platzierung.js, povMathe.js, ledVorschau.js,
          anzeige.js (Ablauf), zustand.js (alle Werte); daten/emojis.js (alle Emojis)
@@ -67,5 +68,5 @@ Hinweise
   - r0 ist noch ein Platzhalter: nach dem Messen in Grundwerte.java UND frontend/src/logik/povMathe.js ändern.
   - BILDER_MAX (Firmware) und pov.max-bilder (Backend) müssen gleich sein.
 
-Konverter allein (ohne App): src/test/java/pov/mathe/KonverterTest.java (Bilder aus backend/testbilder,
+Konverter allein (ohne App): src/test/java/ch/idpa/povdisplay/mathe/KonverterTest.java (Bilder aus backend/testbilder,
 Ergebnis in backend/ausgabe).

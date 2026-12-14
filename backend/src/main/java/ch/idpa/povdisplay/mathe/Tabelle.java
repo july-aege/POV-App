@@ -1,4 +1,4 @@
-package pov.mathe;
+package ch.idpa.povdisplay.mathe;
 
 /*
  * ============================================================================
@@ -28,7 +28,7 @@ import java.io.IOException;
 import java.awt.image.BufferedImage;
 import java.io.File;
 
-import static pov.mathe.Grundwerte.*;
+import static ch.idpa.povdisplay.mathe.Grundwerte.*;
 
 public final class Tabelle {
 

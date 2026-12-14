@@ -1,4 +1,4 @@
-package pov.mathe;
+package ch.idpa.povdisplay.mathe;
 
 /*
  * ============================================================================
@@ -19,7 +19,7 @@ package pov.mathe;
 
 import java.awt.image.BufferedImage;
 
-import static pov.mathe.Grundwerte.*;
+import static ch.idpa.povdisplay.mathe.Grundwerte.*;
 
 public final class Simulator {
 

@@ -1,4 +1,4 @@
-package pov.mathe;
+package ch.idpa.povdisplay.mathe;
 
 /*
  * ============================================================================
@@ -14,11 +14,11 @@ package pov.mathe;
  *    Schritt 3:  (x, y)  →  u und v in Pixeln             (Bild, ab Ecke oben links)
  *
  *  Java-Hinweis:
- *  "import static pov.mathe.Grundwerte.*" erlaubt, n, d, r0, W, s usw. direkt zu
+ *  "import static ch.idpa.povdisplay.mathe.Grundwerte.*" erlaubt, n, d, r0, W, s usw. direkt zu
  *  schreiben statt Grundwerte.n, Grundwerte.d, ...
  */
 
-import static pov.mathe.Grundwerte.*;
+import static ch.idpa.povdisplay.mathe.Grundwerte.*;
 
 public final class Umrechnung {
 

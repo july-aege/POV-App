@@ -1,4 +1,4 @@
-package pov.controller;
+package ch.idpa.povdisplay.controller;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -7,11 +7,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import pov.client.Esp32Client;
-import pov.gif.GifLeser;
-import pov.gif.GifService;
-import pov.mathe.Platzierung;
-import pov.service.BildService;
+import ch.idpa.povdisplay.client.Esp32Client;
+import ch.idpa.povdisplay.gif.GifLeser;
+import ch.idpa.povdisplay.gif.GifService;
+import ch.idpa.povdisplay.mathe.Platzierung;
+import ch.idpa.povdisplay.service.BildService;
 
 import java.io.IOException;
 import java.net.URLEncoder;

@@ -1,11 +1,11 @@
-package pov.service;
+package ch.idpa.povdisplay.service;
 
 import org.springframework.stereotype.Service;
-import pov.mathe.BildVorbereitung;
-import pov.mathe.Grundwerte;
-import pov.mathe.Platzierung;
-import pov.mathe.Simulator;
-import pov.mathe.Tabelle;
+import ch.idpa.povdisplay.mathe.BildVorbereitung;
+import ch.idpa.povdisplay.mathe.Grundwerte;
+import ch.idpa.povdisplay.mathe.Platzierung;
+import ch.idpa.povdisplay.mathe.Simulator;
+import ch.idpa.povdisplay.mathe.Tabelle;
 
 import javax.imageio.ImageIO;
 import java.awt.*;
@@ -18,7 +18,7 @@ import java.util.Base64;
 import java.util.List;
 
 /**
- * Bild -> Tabelle mit den Rechenklassen aus pov.mathe (Ziel M1, optional Ziel M3).
+ * Bild -> Tabelle mit den Rechenklassen aus ch.idpa.povdisplay.mathe (Ziel M1, optional Ziel M3).
  * Die zuletzt berechnete Tabelle bleibt gespeichert, bis sie an den ESP32 geschickt wird.
  */
 @Service
