@@ -15,13 +15,12 @@
 //                  Zoom den Zeilenumbruch ändert. Ans Backend geht das PNG ohne
 //                  Verschiebung; Verschieben und Spiegeln macht das Backend.
 //    Bild / GIF    gehen als Originaldatei ans Backend, dazu Position, Zoom, Spiegeln.
-//                  Bilder werden quadratisch zugeschnitten, GIFs ganz in den Kreis eingepasst.
 // ============================================================================
 
-import { zustand, vorschauTabelle, STANDARD } from '../stores/zustand.js'
+import { zustand, vorschauTabelle, STANDARD, DISPLAY_SEITENVERKEHRT } from '../stores/zustand.js'
 import { postForm, postJson, getJson } from './api.js'
 import { verkleinern, tabelleBerechnen, ausBase64 } from '../lib/povMathe.js'
-import { quadratischAusschneiden, inKreisEinpassen, platzieren } from '../lib/platzierung.js'
+import { quadratischAusschneiden, platzieren } from '../lib/platzierung.js'
 import { textZeichnen } from '../lib/text.js'
 import { emojiZeichnen } from '../lib/emoji.js'
 import { abspielen, fpsAusMs } from '../lib/gif.js'
@@ -58,19 +57,21 @@ async function inhaltZeichnen() {
     return t.flaeche
   }
   if (i.art === 'emoji') return emojiZeichnen(i.emoji, zustand.lage.zoom)
-  const bild = await bildLaden(i.datei.url)
-  if (i.art === 'gif') return inKreisEinpassen(bild)                  // GIF (erstes Bild): ganz im Kreis
-  return quadratischAusschneiden(bild)                                // Bild: Mitte quadratisch
+  return quadratischAusschneiden(await bildLaden(i.datei.url))       // Bild oder GIF (erstes Bild)
 }
 
-/** Position, Zoom und Spiegeln, wie sie auf die Fläche angewendet werden. */
+/**
+ * Position, Zoom und Spiegeln, wie sie auf die Fläche angewendet werden.
+ * Spiegeln: Das Display zeigt seitenverkehrt (DISPLAY_SEITENVERKEHRT). Damit es seitenrichtig
+ * zeigt («Nicht spiegeln» an), wird das Bild hier einmal gespiegelt; zwei Spiegelungen heben sich auf.
+ */
 function lage() {
   const textOderEmoji = zustand.inhalt.art === 'text' || zustand.inhalt.art === 'emoji'
   return {
     posX: zustand.lage.posX,
     posY: zustand.lage.posY,
     zoom: textOderEmoji ? 100 : zustand.lage.zoom,   // Text/Emoji: Zoom schon beim Zeichnen
-    spiegeln: !zustand.nichtSpiegeln
+    spiegeln: zustand.nichtSpiegeln === DISPLAY_SEITENVERKEHRT
   }
 }
 
@@ -193,10 +194,8 @@ export async function statusLaden() {
         zustand.licht = s.licht
         zustand.fps = s.bildms > 0 ? Math.round(1000 / s.bildms) : 0
         zustand.versatz = s.versatz_grad
-      } else {
-        // Firmware v2 startet mit 90° und ohne «Drehrichtung umkehren»: App setzt den Standard
-        zustand.rueckwaerts = STANDARD.rueckwaerts
-        einstellen({ versatz: STANDARD.versatz, rueckwaerts: STANDARD.rueckwaerts ? 1 : 0 })
+      } else if (s.versatz_grad !== STANDARD.versatz) {
+        einstellen({ versatz: STANDARD.versatz })   // Firmware v2 startet mit 90°: App setzt 270°
       }
       // Zeigt das Display noch nichts (frisch eingeschaltet), gleich den Start-Inhalt senden
       if (!s.tabelle_n) aktualisieren(true)

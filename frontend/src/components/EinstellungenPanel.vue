@@ -64,12 +64,7 @@ function standard() {
     fps: STANDARD.fps
   })
   einstellen(
-    {
-      versatz: STANDARD.versatz,
-      rueckwaerts: STANDARD.rueckwaerts ? 1 : 0,
-      hell: STANDARD.hell,
-      ...(v3.value ? { bildms: 0 } : {})
-    },
+    { versatz: STANDARD.versatz, rueckwaerts: 0, hell: STANDARD.hell, ...(v3.value ? { bildms: 0 } : {}) },
     'standard'
   )
   const neuRechnen =
@@ -141,12 +136,7 @@ function standard() {
           ></button>
         </div>
         <div class="set">
-          <div class="lbl">
-            Drehrichtung umkehren<small
-              >Passt die Anzeige an die Drehrichtung des Motors an (Standard: an). Ist das Bild auf dem
-              Display gespiegelt, hier umschalten.</small
-            >
-          </div>
+          <div class="lbl">Drehrichtung umkehren<small>Falls der Motor andersherum dreht</small></div>
           <button
             class="tgl"
             :class="{ on: zustand.rueckwaerts }"

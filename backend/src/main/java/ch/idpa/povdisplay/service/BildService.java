@@ -63,14 +63,13 @@ public class BildService {
     /**
      * Ein Bild (PNG/JPG, auch Text und Emoji aus dem Frontend) mit Position, Zoom und
      * Spiegeln in eine Tabelle umrechnen. Die Tabelle wird gespeichert (letzteTabelle).
-     * einpassen = true (GIF): ganzes Bild in den Bildkreis statt quadratisch zuschneiden.
      */
-    public synchronized Anzeige anzeigen(String name, byte[] daten, boolean korrektur, Platzierung.Lage lage,
-                                         boolean einpassen) throws IOException {
+    public synchronized Anzeige anzeigen(String name, byte[] daten, boolean korrektur, Platzierung.Lage lage)
+            throws IOException {
         BufferedImage original = ImageIO.read(new ByteArrayInputStream(daten));
         if (original == null) throw new IllegalArgumentException("Kein lesbares Bild (PNG, JPG oder GIF).");
 
-        int[][][] T = tabelleAusBild(original, korrektur, lage, einpassen);
+        int[][][] T = tabelleAusBild(original, korrektur, lage);
         letzteTabelle = Tabelle.bytes(T);
         letzterName = name;
         return new Anzeige("bild", name, korrektur, Grundwerte.N, Grundwerte.n, Grundwerte.W,
@@ -82,18 +81,7 @@ public class BildService {
      *   zuschneiden → platzieren (spiegeln, zoomen, schieben) → verkleinern auf W × W → Tabelle
      */
     public static int[][][] tabelleAusBild(BufferedImage original, boolean korrektur, Platzierung.Lage lage) {
-        return tabelleAusBild(original, korrektur, lage, false);
-    }
-
-    /**
-     * Wie oben. einpassen = true (GIFs): statt zuschneiden das ganze Bild in den Bildkreis
-     * einpassen (BildVorbereitung.inKreisEinpassen), damit nichts abgeschnitten wird.
-     */
-    public static int[][][] tabelleAusBild(BufferedImage original, boolean korrektur, Platzierung.Lage lage,
-                                           boolean einpassen) {
-        BufferedImage quadrat = einpassen
-                ? BildVorbereitung.inKreisEinpassen(original)        // ganzes Bild im Kreis (GIF)
-                : BildVorbereitung.quadratZuschneiden(original);     // Mitte, quadratisch, Transparenz = Schwarz
+        BufferedImage quadrat = BildVorbereitung.quadratZuschneiden(original);   // Mitte, quadratisch, Transparenz = Schwarz
         BufferedImage platziert = Platzierung.platzieren(quadrat, lage);       // Position und Zoom
         BufferedImage klein = BildVorbereitung.verkleinern(platziert, Grundwerte.W);
         return Tabelle.berechnen(klein, korrektur);                             // Ziel M1, optional Ziel M3

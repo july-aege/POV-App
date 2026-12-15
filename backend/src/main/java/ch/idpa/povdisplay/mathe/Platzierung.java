@@ -10,7 +10,8 @@ package ch.idpa.povdisplay.mathe;
  *  Verkleinern (BildVorbereitung.verkleinern) wird das quadratische Bild so
  *  gelegt, wie es der Benutzer in der App unter «Position und Zoom» eingestellt hat:
  *
- *    1. spiegeln   links und rechts vertauschen (Einstellung «Nicht spiegeln» aus)
+ *    1. spiegeln   links und rechts vertauschen (die App schickt spiegeln = true, wenn das Bild
+ *                  auf dem Display seitenrichtig sein soll, weil das Display seitenverkehrt zeigt)
  *    2. zoomen     um die Bildmitte vergrössern (> 100 %) oder verkleinern (< 100 %)
  *    3. schieben   in ganzen LEDs nach links/rechts und oben/unten
  *

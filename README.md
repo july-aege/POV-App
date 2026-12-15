@@ -39,14 +39,14 @@ Alles wird sofort angezeigt, ohne eigenen Senden-Knopf.
 | Element | Was es tut |
 |---|---|
 | Emojis | antippen; «Alle» öffnet alle Emojis (Suche, Win + . geht auch) |
-| Bild / GIF | Datei ins Feld ziehen oder klicken; die letzten 8 bleiben als Kreise darunter. Bilder werden quadratisch zugeschnitten, GIFs ganz in den Kreis eingepasst (nichts abgeschnitten) |
+| Bild / GIF | Datei ins Feld ziehen oder klicken; die letzten 8 bleiben als Kreise darunter. Bilder und GIFs werden quadratisch aus der Mitte zugeschnitten |
 | Text | max. 15 Zeichen, «Anzeigen» oder Enter; Farbe fest oder eigener Farbwähler (mit Pipette) |
 | Vorschau | zeigt 1:1, was das Display zeigt: gezeichnet aus derselben Tabelle, die der ESP32 bekommt, mit Helligkeit, Hall-Versatz, Drehrichtung, Lichter aus und Modus «Streifen» |
 | Helligkeit | Regler unter der Vorschau |
 | Zoom | Regler unter der Helligkeit: 50 bis 200 % (100 % = passend), gilt für den aktuellen Inhalt |
 | Position | Knopf unter der Vorschau: verschieben in ganzen LEDs (1 LED = 7 mm) |
 | Drehzahl | Kasten unter der Vorschau, Klick zeigt die Messwerte von Ziel M2 |
-| Zahnrad ⚙️ | Hall-Versatz (Standard 270°), Nicht spiegeln (Standard an), Drehrichtung umkehren (Standard an), Helligkeitskorrektur Ziel M3, GIF-Geschwindigkeit, Test M2 (Modus, Streifen N, Takt), .bin herunterladen, auf Standard zurücksetzen |
+| Zahnrad ⚙️ | Hall-Versatz (Standard 270°), Nicht spiegeln (Standard an), Drehrichtung umkehren, Helligkeitskorrektur Ziel M3, GIF-Geschwindigkeit, Test M2 (Modus, Streifen N, Takt), .bin herunterladen, auf Standard zurücksetzen |
 | 🌙 / ☀️ | Dark / Light Mode |
 
 ## Wie ein Inhalt aufs Display kommt
@@ -64,7 +64,7 @@ Java-Paket `ch.idpa.povdisplay`, Ordner `backend/src/main/java/ch/idpa/povdispla
 | Datei | Aufgabe |
 |---|---|
 | `PovApplication.java` | Startklasse (Spring Boot) |
-| `mathe/` | Grundwerte, Umrechnung, Farbe, Tabelle, Helligkeit, Simulator, BildVorbereitung (zuschneiden, GIFs in den Kreis einpassen, verkleinern): die Formeln (Ziel M1, M3), Bild → Tabelle |
+| `mathe/` | Grundwerte, Umrechnung, Farbe, Tabelle, Helligkeit, Simulator, BildVorbereitung: die Formeln (Ziel M1, M3), Bild → Tabelle |
 | `mathe/Platzierung.java` | spiegeln, zoomen, verschieben (vor dem Verkleinern) |
 | `gif/GifLeser.java` | GIF in vollständige Einzelbilder zerlegen (mit Anzeigedauer) |
 | `gif/GifService.java` | GIF-Bilder → Tabellen (höchstens `pov.max-bilder` = 10) |
@@ -100,7 +100,7 @@ Versatz-Start 270°, `POST /animation` (bis 10 Bilder), `/set?licht=0|1`, `/set?
 
 ## Hinweise
 
-- **Drehrichtung:** Der Motor dreht andersherum als in der Rechnung angenommen. Darum ist «Drehrichtung umkehren» Standard (App und Firmware), sonst ist das Bild auf dem Display gespiegelt. Die Vorschau ändert sich dadurch nicht (Motor und Firmware heben sich auf). Ist das Bild trotzdem gespiegelt: im Zahnrad umschalten; steht es auf dem Kopf: Hall-Versatz 90° statt 270°.
+- **Spiegeln:** Das Display zeigt seitenverkehrt, weil der Motor andersherum dreht als in der Rechnung angenommen (Test 15.12.2026). Darum spiegelt die App bei «Nicht spiegeln» (Standard an) das Bild einmal, und die Vorschau zeichnet seitenverkehrt wie das Display. Einstellbar in `frontend/src/stores/zustand.js` (`DISPLAY_SEITENVERKEHRT`).
 - Ohne Hall-Impuls (Stillstand) rechnet der ESP32 mit 900 U/min, das Bild läuft dann «virtuell».
 - Mit Firmware v2 setzt die App beim Start den Hall-Versatz auf 270° (v2 startet mit 90°).
 - Die Vorschau zeigt die Helligkeit so, wie die LEDs sie bekommen (Farbe · Helligkeit / 100).

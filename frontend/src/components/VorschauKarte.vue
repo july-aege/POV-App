@@ -2,7 +2,7 @@
 // Vorschau: zeigt 1:1, was das Display zeigt (aus der Tabelle, siehe lib/ledVorschau.js).
 // Darunter: Helligkeit, Zoom, Inhalt, Hall-Versatz und der Knopf «Position».
 import { ref, watch, onMounted, onUnmounted } from 'vue'
-import { zustand, vorschauTabelle } from '../stores/zustand.js'
+import { zustand, vorschauTabelle, DISPLAY_SEITENVERKEHRT } from '../stores/zustand.js'
 import { einstellen, aktualisieren } from '../services/anzeige.js'
 import { zeichnen } from '../lib/ledVorschau.js'
 import PositionPanel from './PositionPanel.vue'
@@ -17,9 +17,11 @@ function neuZeichnen() {
   zeichnen(c, vorschauTabelle.value, {
     hell: zustand.hell,
     versatz: zustand.versatz,
+    rueckwaerts: zustand.rueckwaerts,
     licht: zustand.licht,
     modus: zustand.modus,
-    streifenN: zustand.streifenN
+    streifenN: zustand.streifenN,
+    seitenverkehrt: DISPLAY_SEITENVERKEHRT
   })
 }
 
@@ -46,6 +48,7 @@ watch(
     vorschauTabelle,
     () => zustand.hell,
     () => zustand.versatz,
+    () => zustand.rueckwaerts,
     () => zustand.licht,
     () => zustand.modus,
     () => zustand.streifenN

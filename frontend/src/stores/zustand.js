@@ -8,12 +8,17 @@
 
 import { reactive, shallowRef } from 'vue'
 
+// Das Display zeigt seitenverkehrt: der Motor dreht andersherum als in der Rechnung angenommen.
+// Test am Display 15.12.2026 (Matteo): ohne Spiegeln in der App war das Display gespiegelt,
+// mit Spiegeln richtig. Darum spiegelt die App für «Nicht spiegeln» das Bild einmal,
+// und die Vorschau zeichnet seitenverkehrt, damit sie zeigt, was das Display zeigt.
+export const DISPLAY_SEITENVERKEHRT = true
+
 // Standardwerte (auch für «Auf Standard zurücksetzen»)
 export const STANDARD = {
   versatz: 270,          // Hall-Versatz in Grad (Anforderung: Start mit 270°)
-  rueckwaerts: true,     // Drehrichtung umkehren: der Motor dreht andersherum als in der Rechnung
-                         // angenommen (Test 15.12.2026: sonst ist das Bild gespiegelt)
-  nichtSpiegeln: true,   // Bild/Text seitenrichtig (Anforderung: Standard an)
+  rueckwaerts: false,    // Drehrichtung umkehren
+  nichtSpiegeln: true,   // Bild/Text auf dem Display seitenrichtig (Anforderung: Standard an)
   hell: 50,              // Helligkeit in % (Strom aus dem Akku)
   korrektur: true,       // Helligkeitskorrektur Ziel M3
   fps: 0,                // GIF-Tempo: 0 = Zeiten aus dem GIF
