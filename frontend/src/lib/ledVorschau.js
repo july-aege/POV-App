@@ -7,8 +7,11 @@
 //  dessen Farbe aus der Tabelle genommen. Dazu kommt, was die Firmware beim Anzeigen
 //  noch macht:
 //    - Helligkeit:  Farbe · hell / 100   (fuellen() in der Firmware, ganzzahlig)
-//    - Hall-Versatz und Drehrichtung: welche Tabellenzeile an welcher Stelle erscheint
+//    - Hall-Versatz: welche Tabellenzeile an welcher Stelle erscheint
 //      (Annahme: bei 270° ist das Bild gerade, so wie es die App als Standard setzt)
+//    - Drehrichtung: «Drehrichtung umkehren» gleicht aus, dass der Motor andersherum dreht.
+//      Firmware (Zeilen rückwärts) und Motor heben sich auf, der Betrachter sieht das Bild
+//      gleich wie in der Rechnung. Darum ändert die Einstellung die Vorschau nicht.
 //    - Modus «streifen» (Ziel M2) und «aus», Lichter aus
 //  In der Mitte (innerhalb r0 − d/2) und ausserhalb R gibt es keine LED: schwarz.
 // ============================================================================
@@ -43,7 +46,7 @@ function karteRechnen(groesse, N) {
  * Zeichnet auf die Leinwand.
  * @param leinwand  <canvas>, quadratisch
  * @param tabelle   Uint8Array (N · n · 3 Bytes) oder null
- * @param e         Einstellungen: { hell, versatz, rueckwaerts, licht, modus, streifenN }
+ * @param e         Einstellungen: { hell, versatz, licht, modus, streifenN }
  */
 export function zeichnen(leinwand, tabelle, e) {
   const groesse = leinwand.width
@@ -63,8 +66,7 @@ export function zeichnen(leinwand, tabelle, e) {
     const i = karte.i[j]
     px[j * 4 + 3] = 255                                 // undurchsichtig (schwarz = LED aus)
     if (aus || i < 0 || i >= n) continue                // keine LED oder alles aus
-    let k = karte.k[j]
-    if (e.rueckwaerts) k = (N - k) % N                  // Drehrichtung umkehren (wie Firmware)
+    let k = karte.k[j]                                  // Drehrichtung: siehe oben (hebt sich auf)
     k = ((k + verschiebung) % N + N) % N                // Hall-Versatz (wie Firmware)
 
     let r, g, b

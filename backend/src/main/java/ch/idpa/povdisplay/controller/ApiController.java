@@ -77,14 +77,16 @@ public class ApiController {
         byte[] daten = datei.getBytes();
         Platzierung.Lage lage = new Platzierung.Lage(posX, posY, zoom, spiegeln);
 
-        // GIF mit mehreren Bildern → GifService, sonst wie ein normales Bild
+        // GIF mit mehreren Bildern → GifService, sonst wie ein normales Bild.
+        // GIFs (auch mit nur einem Bild) werden ganz in den Kreis eingepasst statt zugeschnitten.
         BildService.Anzeige anzeige;
-        boolean animation = GifLeser.istGif(daten) && GifLeser.anzahlBilder(daten) > 1;
+        boolean gif = GifLeser.istGif(daten);
+        boolean animation = gif && GifLeser.anzahlBilder(daten) > 1;
         if (animation) {
             anzeige = gifs.verarbeiten(name, daten, korrektur, lage);
             bilder.merken(name, gifs.erstesBild());               // .bin-Download = erstes Bild
         } else {
-            anzeige = bilder.anzeigen(name, daten, korrektur, lage);
+            anzeige = bilder.anzeigen(name, daten, korrektur, lage, gif);
         }
 
         Map<String, Object> antwort = new LinkedHashMap<>();

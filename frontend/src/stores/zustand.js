@@ -11,7 +11,8 @@ import { reactive, shallowRef } from 'vue'
 // Standardwerte (auch für «Auf Standard zurücksetzen»)
 export const STANDARD = {
   versatz: 270,          // Hall-Versatz in Grad (Anforderung: Start mit 270°)
-  rueckwaerts: false,    // Drehrichtung umkehren
+  rueckwaerts: true,     // Drehrichtung umkehren: der Motor dreht andersherum als in der Rechnung
+                         // angenommen (Test 15.12.2026: sonst ist das Bild gespiegelt)
   nichtSpiegeln: true,   // Bild/Text seitenrichtig (Anforderung: Standard an)
   hell: 50,              // Helligkeit in % (Strom aus dem Akku)
   korrektur: true,       // Helligkeitskorrektur Ziel M3

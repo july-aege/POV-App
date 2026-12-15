@@ -310,6 +310,12 @@ main {
 .hell input {
   flex: 1;
 }
+.hell + .hell {
+  margin-top: 10px;
+}
+.hell .zoom-klein {
+  font-size: 13px;
+}
 .hell b {
   min-width: 48px;
   text-align: right;

@@ -4,6 +4,7 @@
 //
 //  Gleiche Schritte wie im Backend:
 //    BildVorbereitung.quadratZuschneiden  → quadratischAusschneiden()
+//    BildVorbereitung.inKreisEinpassen    → inKreisEinpassen()   (GIFs)
 //    Platzierung.platzieren               → platzieren()
 //  Alles wird auf einer Zeichenfläche C × C gemacht (C = 4 · W, siehe povMathe.js).
 //  Diese Fläche deckt den ganzen Bildkreis ab: C Pixel = 2R mm.
@@ -36,6 +37,23 @@ export function quadratischAusschneiden(quelle) {
   const ctx = f.getContext('2d')
   ctx.imageSmoothingQuality = 'high'
   ctx.drawImage(quelle, xStart, yStart, a, a, 0, 0, C, C)
+  return f
+}
+
+/**
+ * Wie BildVorbereitung.inKreisEinpassen (für GIFs): das ganze Bild in die Mitte, so klein,
+ * dass es mit allen vier Ecken in den Bildkreis passt (Diagonale = C). Rest schwarz.
+ * @param quelle  <img>, <canvas> oder ImageBitmap
+ */
+export function inKreisEinpassen(quelle) {
+  const breite = quelle.naturalWidth || quelle.width
+  const hoehe = quelle.naturalHeight || quelle.height
+  const a = Math.ceil(Math.sqrt(breite * breite + hoehe * hoehe))   // Seite a = √(B² + H²)
+  const s = C / a                                                   // Massstab auf die Fläche C × C
+  const f = neueFlaeche()
+  const ctx = f.getContext('2d')
+  ctx.imageSmoothingQuality = 'high'
+  ctx.drawImage(quelle, (a - breite) / 2 * s, (a - hoehe) / 2 * s, breite * s, hoehe * s)
   return f
 }
 

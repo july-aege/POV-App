@@ -55,7 +55,7 @@ public class GifService {
         ByteArrayOutputStream alleTabellen = new ByteArrayOutputStream();
         List<Integer> ms = new ArrayList<>();
         for (GifLeser.Frame frame : frames) {                              // Schritt 3 für jedes Bild
-            int[][][] T = BildService.tabelleAusBild(frame.bild(), korrektur, lage);
+            int[][][] T = BildService.tabelleAusBild(frame.bild(), korrektur, lage, true);   // ganz einpassen
             alleTabellen.writeBytes(Tabelle.bytes(T));                     // Schritt 4: hinten anhängen
             ms.add(frame.ms());
         }

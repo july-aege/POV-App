@@ -96,7 +96,8 @@ volatile int streifenN = 144;
 volatile int taktKHz = 4000;
 volatile bool taktNeu = true;
 volatile float versatzGrad = 270;        // Hall-Versatz in Grad (v3: 270 = Standard der App; v2: 90)
-volatile bool rueckwaerts = false;      // Drehrichtung umkehren (Zeilen rückwärts)
+volatile bool rueckwaerts = true;       // Drehrichtung umkehren (Zeilen rückwärts). Standard an: der Motor
+                                        // dreht andersherum als in der Rechnung, sonst ist das Bild gespiegelt
 volatile int hell = 50;                 // Prozent, nur Modus "bild"
 volatile bool anhalten = false, angehalten = false;
 

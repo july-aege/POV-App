@@ -1,9 +1,9 @@
 <script setup>
 // Vorschau: zeigt 1:1, was das Display zeigt (aus der Tabelle, siehe lib/ledVorschau.js).
-// Darunter: Helligkeit, Inhalt, Hall-Versatz und der Knopf «Position».
+// Darunter: Helligkeit, Zoom, Inhalt, Hall-Versatz und der Knopf «Position».
 import { ref, watch, onMounted, onUnmounted } from 'vue'
 import { zustand, vorschauTabelle } from '../stores/zustand.js'
-import { einstellen } from '../services/anzeige.js'
+import { einstellen, aktualisieren } from '../services/anzeige.js'
 import { zeichnen } from '../lib/ledVorschau.js'
 import PositionPanel from './PositionPanel.vue'
 
@@ -17,7 +17,6 @@ function neuZeichnen() {
   zeichnen(c, vorschauTabelle.value, {
     hell: zustand.hell,
     versatz: zustand.versatz,
-    rueckwaerts: zustand.rueckwaerts,
     licht: zustand.licht,
     modus: zustand.modus,
     streifenN: zustand.streifenN
@@ -47,7 +46,6 @@ watch(
     vorschauTabelle,
     () => zustand.hell,
     () => zustand.versatz,
-    () => zustand.rueckwaerts,
     () => zustand.licht,
     () => zustand.modus,
     () => zustand.streifenN
@@ -59,6 +57,12 @@ watch(
 function hellAendern(e) {
   zustand.hell = +e.target.value
   einstellen({ hell: zustand.hell })
+}
+
+// Zoom (gilt für den aktuellen Inhalt): Vorschau sofort, Display nach 0,3 s
+function zoomAendern(e) {
+  zustand.lage = { ...zustand.lage, zoom: +e.target.value }
+  aktualisieren()
 }
 </script>
 
@@ -90,6 +94,22 @@ function hellAendern(e) {
       />
       <span class="ico">🔆</span>
       <b>{{ zustand.hell }} %</b>
+    </div>
+
+    <!-- Zoom: kleiner (raus) oder grösser (rein), 100 % = passend -->
+    <div class="hell" title="Inhalt kleiner oder grösser machen (100 % = passend)">
+      <span class="ico zoom-klein">🔍</span>
+      <input
+        type="range"
+        min="50"
+        max="200"
+        step="5"
+        :value="zustand.lage.zoom"
+        aria-label="Zoom"
+        @input="zoomAendern"
+      />
+      <span class="ico">🔍</span>
+      <b>{{ zustand.lage.zoom }} %</b>
     </div>
 
     <div class="preview-meta">

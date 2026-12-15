@@ -6,8 +6,9 @@ package ch.idpa.povdisplay.mathe;
  * ============================================================================
  *
  *  Was macht diese Datei?
- *  1. Sie schneidet aus der Mitte des Bildes ein Quadrat aus
- *     (Entscheid: immer so, man kann nicht wählen).
+ *  1. Sie schneidet aus der Mitte des Bildes ein Quadrat aus (Bilder, Text, Emojis).
+ *     GIFs werden stattdessen ganz in den Bildkreis eingepasst (inKreisEinpassen),
+ *     damit nichts abgeschnitten wird.
  *  2. Sie ersetzt durchsichtige Stellen durch Schwarz (= LED aus).
  *  3. Sie verkleinert das Quadrat auf W × W Pixel. Jedes neue Pixel ist der
  *     Mittelwert (Durchschnitt) der Fläche, die es im Original abdeckt.
@@ -44,6 +45,28 @@ public final class BildVorbereitung {
 
         BufferedImage ausschnitt = bild.getSubimage(xStart, yStart, a, a);
         return aufSchwarzLegen(ausschnitt);
+    }
+
+    /**
+     * Legt das ganze Bild in die Mitte eines schwarzen Quadrats, das so gross ist,
+     * dass das Bild mit allen vier Ecken in den Bildkreis passt (für GIFs).
+     * Durchsichtige Stellen werden schwarz.
+     *
+     * Formeln:  Seite a = √(B² + H²)   (Diagonale des Bildes = Durchmesser des Kreises)
+     *           x_Start = (a − B) / 2    y_Start = (a − H) / 2
+     */
+    public static BufferedImage inKreisEinpassen(BufferedImage bild) {
+        int breite = bild.getWidth();
+        int hoehe  = bild.getHeight();
+        int a      = (int) Math.ceil(Math.sqrt((double) breite * breite + (double) hoehe * hoehe));
+
+        BufferedImage quadrat = new BufferedImage(a, a, BufferedImage.TYPE_INT_RGB);
+        Graphics2D pinsel = quadrat.createGraphics();
+        pinsel.setColor(Color.BLACK);
+        pinsel.fillRect(0, 0, a, a);                                         // zuerst alles schwarz
+        pinsel.drawImage(aufSchwarzLegen(bild), (a - breite) / 2, (a - hoehe) / 2, null);
+        pinsel.dispose();
+        return quadrat;
     }
 
     /**

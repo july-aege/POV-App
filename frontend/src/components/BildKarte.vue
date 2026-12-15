@@ -63,7 +63,7 @@ function fallenLassen(e) {
       <div class="ico">⬆️</div>
       <div>
         <b>Datei hierher ziehen oder klicken</b>
-        <span class="small muted">PNG, JPG oder GIF (animiert) · wird quadratisch zugeschnitten</span>
+        <span class="small muted">PNG, JPG oder GIF (animiert) · Bilder werden quadratisch zugeschnitten, GIFs ganz eingepasst</span>
       </div>
     </label>
 
